@@ -7,6 +7,7 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { OutfitService } from './outfit.service';
 import { CreateOutfitDto } from './dto/create-outfit.dto';
@@ -14,7 +15,6 @@ import { UpdateOutfitDto } from './dto/update-outfit.dto';
 
 @Controller('outfit')
 export class OutfitController {
-  // Dependency injection: Nest yang membuat dan menyuntikkan OutfitService
   constructor(private readonly outfitService: OutfitService) {}
 
   @Post()
@@ -22,9 +22,16 @@ export class OutfitController {
     return this.outfitService.create(createOutfitDto);
   }
 
+  // Filter opsional: GET /outfit?vibe=Streetwear&tier=Casual
   @Get()
-  findAll() {
-    return this.outfitService.findAll();
+  findAll(@Query('vibe') vibe?: string, @Query('tier') tier?: string) {
+    return this.outfitService.findAll({ vibe, tier });
+  }
+
+  // Harus di atas ':id' agar "statistik" tidak dibaca sebagai id
+  @Get('statistik')
+  statistik() {
+    return this.outfitService.statistik();
   }
 
   @Get(':id')

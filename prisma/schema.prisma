@@ -1,0 +1,37 @@
+// Skema basis data StitchShift (Prisma 7 + PostgreSQL)
+// URL koneksi dibaca dari prisma.config.ts (variabel DATABASE_URL di file .env)
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs" // NestJS memakai CommonJS
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Entitas utama: satu set outfit
+model Outfit {
+  id         Int          @id @default(autoincrement())
+  nama       String       @unique
+  vibe       String
+  kategori   String
+  cutting    String
+  tier       String
+  gambar     String       @default("")
+  targetBeli DateTime?    @db.Date
+  dibuatPada DateTime     @default(now())
+  items      ItemOutfit[]
+}
+
+// Item belanja di dalam outfit (relasi satu outfit punya banyak item)
+model ItemOutfit {
+  id       String  @id @default(cuid())
+  nama     String
+  platform String
+  dimiliki Boolean @default(false)
+  urutan   Int     @default(0)
+  outfitId Int
+  outfit   Outfit  @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+}

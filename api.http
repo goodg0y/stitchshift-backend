@@ -71,3 +71,9 @@ DELETE {{baseUrl}}/outfit/3
 
 ### 9. DELETE id tidak ada (404: Not Found)
 DELETE {{baseUrl}}/outfit/999
+
+### 10. GET dengan filter (query lanjutan: where)
+GET {{baseUrl}}/outfit?vibe=Streetwear
+
+### 11. GET statistik (query lanjutan: count dan groupBy)
+GET {{baseUrl}}/outfit/statistik
