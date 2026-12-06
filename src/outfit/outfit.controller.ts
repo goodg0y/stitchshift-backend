@@ -8,11 +8,15 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
+import { AuthGuard } from '../auth/auth.guard';
 import { OutfitService } from './outfit.service';
 import { CreateOutfitDto } from './dto/create-outfit.dto';
 import { UpdateOutfitDto } from './dto/update-outfit.dto';
 
+// Semua endpoint outfit bersifat privat: wajib membawa token JWT
+@UseGuards(AuthGuard)
 @Controller('outfit')
 export class OutfitController {
   constructor(private readonly outfitService: OutfitService) {}

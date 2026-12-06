@@ -35,3 +35,12 @@ model ItemOutfit {
   outfitId Int
   outfit   Outfit  @relation(fields: [outfitId], references: [id], onDelete: Cascade)
 }
+
+// Akun pengguna (password disimpan dalam bentuk hash bcrypt, bukan plaintext)
+model User {
+  id         Int      @id @default(autoincrement())
+  nama       String
+  email      String   @unique
+  password   String
+  dibuatPada DateTime @default(now())
+}

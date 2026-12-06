@@ -1,10 +1,14 @@
 import 'dotenv/config'; // muat DATABASE_URL dari file .env (harus paling atas)
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import helmet from 'helmet';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // Helmet: memasang security header (X-Content-Type-Options, CSP, dll.)
+  app.use(helmet());
 
   // ValidationPipe global: semua DTO otomatis divalidasi oleh class-validator
   app.useGlobalPipes(

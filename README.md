@@ -29,5 +29,11 @@ Server: http://localhost:3000
 
 Pengujian: buka `api.http` dengan ekstensi REST Client.
 
+## Autentikasi dan keamanan (Tugas 11)
+- `POST /auth/register` dan `POST /auth/login` (password di-hash dengan bcrypt, login mengembalikan `accessToken` JWT)
+- Semua endpoint `/outfit` dilindungi `AuthGuard`: tanpa token atau token tidak valid dijawab **401**
+- `helmet` memasang security header, `@nestjs/throttler` membatasi request (login maksimal 5 per menit, dijawab **429**)
+- Variabel `.env` yang dibutuhkan: `DATABASE_URL` dan `JWT_SECRET`
+
 ## Screenshot
-Tempel di `docs/screenshots/`.
+Lihat folder `docs/screenshots/`.

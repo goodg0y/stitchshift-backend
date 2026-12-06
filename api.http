@@ -1,16 +1,51 @@
-# Uji endpoint dengan ekstensi "REST Client" di VS Code.
-# Klik "Send Request" yang muncul di atas tiap permintaan.
+# Uji dengan ekstensi REST Client. Jalankan dari atas ke bawah.
 @baseUrl = http://localhost:3000
 
-### 1. GET semua outfit
+### 1. Registrasi
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "nama": "Rina", "email": "rina@contoh.com", "password": "rahasia123" }
+
+### 2. Login (respons berisi accessToken)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "rina@contoh.com", "password": "rahasia123" }
+
+### Token otomatis diambil dari respons login di atas
+@token = {{login.response.body.accessToken}}
+
+### 3. Endpoint privat DENGAN token (200)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{token}}
+
+### 4. Endpoint privat TANPA token (401)
 GET {{baseUrl}}/outfit
 
-### 2. GET satu outfit
-GET {{baseUrl}}/outfit/1
+### 5. Endpoint privat dengan token PALSU (401)
+GET {{baseUrl}}/outfit
+Authorization: Bearer token.palsu.sekali
 
-### 3. POST outfit baru (valid)
+### 6. Login password salah (401). Kirim 6 kali beruntun untuk memicu 429
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "rina@contoh.com", "password": "salahsalah" }
+
+### 7. GET semua outfit (dengan token)
+GET {{baseUrl}}/outfit
+Authorization: Bearer {{token}}
+
+### 8. GET satu outfit
+GET {{baseUrl}}/outfit/1
+Authorization: Bearer {{token}}
+
+### 9. POST outfit baru
 POST {{baseUrl}}/outfit
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "nama": "Campus Layering",
@@ -25,55 +60,21 @@ Content-Type: application/json
   ]
 }
 
-### 4. POST tidak valid (400: validasi gagal)
-POST {{baseUrl}}/outfit
-Content-Type: application/json
-
-{
-  "nama": "Hi",
-  "vibe": "Santai",
-  "kategori": "Dress",
-  "cutting": "Regular",
-  "tier": "Casual",
-  "items": []
-}
-
-### 5. POST nama kembar (409: Conflict)
-POST {{baseUrl}}/outfit
-Content-Type: application/json
-
-{
-  "nama": "Urban Monochrome",
-  "vibe": "Streetwear",
-  "kategori": "Atasan & Bawahan",
-  "cutting": "Oversized",
-  "tier": "Casual",
-  "items": [ { "nama": "Hoodie hitam", "platform": "Shopee" } ]
-}
-
-### 6. PATCH ubah sebagian data
+### 10. PATCH ubah sebagian data
 PATCH {{baseUrl}}/outfit/2
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
-{
-  "tier": "Casual",
-  "targetBeli": "2027-01-10"
-}
+{ "tier": "Casual" }
 
-### 7. PATCH id tidak ada (404: Not Found)
-PATCH {{baseUrl}}/outfit/999
-Content-Type: application/json
-
-{ "tier": "Higher" }
-
-### 8. DELETE hapus outfit
+### 11. DELETE
 DELETE {{baseUrl}}/outfit/3
+Authorization: Bearer {{token}}
 
-### 9. DELETE id tidak ada (404: Not Found)
-DELETE {{baseUrl}}/outfit/999
-
-### 10. GET dengan filter (query lanjutan: where)
+### 12. Filter dan statistik
 GET {{baseUrl}}/outfit?vibe=Streetwear
+Authorization: Bearer {{token}}
 
-### 11. GET statistik (query lanjutan: count dan groupBy)
+###
 GET {{baseUrl}}/outfit/statistik
+Authorization: Bearer {{token}}
