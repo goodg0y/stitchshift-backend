@@ -2,6 +2,7 @@ import 'dotenv/config'; // muat .env saat lokal (di production variabel dari das
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
+import type { RequestHandler } from 'express';
 import helmet from 'helmet';
 import { AppModule } from './app.module.js';
 
@@ -12,8 +13,13 @@ async function bootstrap() {
   // melihat semua pengunjung sebagai satu IP (alamat proxy) dan membatasi mereka bersama-sama.
   app.set('trust proxy', 1);
 
-  // Helmet: memasang security header
-  app.use(helmet());
+  // Helmet: memasang security header (kompatibel dengan ESM dan CJS type resolution)
+  const helmetMiddleware = (
+    typeof helmet === 'function'
+      ? helmet
+      : (helmet as unknown as { default: () => RequestHandler }).default
+  ) as () => RequestHandler;
+  app.use(helmetMiddleware());
 
   // ValidationPipe global: semua DTO otomatis divalidasi oleh class-validator
   app.useGlobalPipes(
