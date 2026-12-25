@@ -7,7 +7,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
+import { Throttle } from '../common/throttler.guard.js';
 import { AuthGuard } from './auth.guard.js';
 import type { RequestPengguna } from './auth.guard.js';
 import { AuthService } from './auth.service.js';

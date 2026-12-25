@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
 import { AuthGuard } from '../auth/auth.guard.js';
+import { Throttle } from '../common/throttler.guard.js';
 import { AiService } from './ai.service.js';
 import { SusunOutfitDto } from './dto/susun-outfit.dto.js';
 
