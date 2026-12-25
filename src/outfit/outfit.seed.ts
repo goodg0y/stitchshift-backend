@@ -1,4 +1,4 @@
-import { CreateOutfitDto } from './dto/create-outfit.dto';
+import { CreateOutfitDto } from './dto/create-outfit.dto.js';
 
 // Data awal: dimasukkan otomatis HANYA jika tabel Outfit masih kosong.
 // Urutan dibalik agar "Urban Monochrome" mendapat id terbesar dan tampil paling atas.

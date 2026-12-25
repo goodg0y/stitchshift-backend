@@ -1,4 +1,4 @@
-import { normalisasiDraf } from './ai.normalize';
+import { normalisasiDraf } from './ai.normalize.js';
 
 describe('normalisasiDraf', () => {
   it('meloloskan balasan yang sudah valid tanpa peringatan', () => {

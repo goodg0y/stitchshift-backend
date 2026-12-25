@@ -1,8 +1,8 @@
 import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { AuthGuard } from '../auth/auth.guard';
-import { AiService } from './ai.service';
-import { SusunOutfitDto } from './dto/susun-outfit.dto';
+import { AuthGuard } from '../auth/auth.guard.js';
+import { AiService } from './ai.service.js';
+import { SusunOutfitDto } from './dto/susun-outfit.dto.js';
 
 // Endpoint AI bersifat privat: wajib token JWT (pola yang sama dengan /outfit)
 @UseGuards(AuthGuard)

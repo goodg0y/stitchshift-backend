@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { OutfitService } from './outfit.service';
-import { OutfitController } from './outfit.controller';
+import { OutfitService } from './outfit.service.js';
+import { OutfitController } from './outfit.controller.js';
 
 @Module({
   controllers: [OutfitController],

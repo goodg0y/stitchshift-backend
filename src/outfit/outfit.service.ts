@@ -4,11 +4,11 @@ import {
   NotFoundException,
   OnModuleInit,
 } from '@nestjs/common';
-import { Prisma } from '../generated/prisma/client';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateOutfitDto, ItemOutfitDto } from './dto/create-outfit.dto';
-import { UpdateOutfitDto } from './dto/update-outfit.dto';
-import { OUTFIT_AWAL } from './outfit.seed';
+import { Prisma } from '../generated/prisma/client.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateOutfitDto, ItemOutfitDto } from './dto/create-outfit.dto.js';
+import { UpdateOutfitDto } from './dto/update-outfit.dto.js';
+import { OUTFIT_AWAL } from './outfit.seed.js';
 
 // Selalu sertakan item, diurutkan sesuai urutan input
 const SERTAKAN_ITEM = {

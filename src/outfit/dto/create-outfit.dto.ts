@@ -13,7 +13,7 @@ import {
   MinLength,
   ValidateNested,
 } from 'class-validator';
-import { CUTTING, KATEGORI, TIER, VIBE } from '../outfit.constants';
+import { CUTTING, KATEGORI, TIER, VIBE } from '../outfit.constants.js';
 
 export class ItemOutfitDto {
   @IsOptional()

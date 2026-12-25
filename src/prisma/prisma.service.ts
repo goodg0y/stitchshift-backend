@@ -1,6 +1,6 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../generated/prisma/client';
+import { PrismaClient } from '../generated/prisma/client.js';
 
 // PrismaService = PrismaClient yang dikelola Nest (provider).
 // Prisma 7 butuh driver adapter untuk terhubung ke PostgreSQL.

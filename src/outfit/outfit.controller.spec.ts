@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { JwtService } from '@nestjs/jwt';
-import { OutfitController } from './outfit.controller';
-import { OutfitService } from './outfit.service';
-import { PrismaService } from '../prisma/prisma.service';
+import { OutfitController } from './outfit.controller.js';
+import { OutfitService } from './outfit.service.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 describe('OutfitController', () => {
   let controller: OutfitController;

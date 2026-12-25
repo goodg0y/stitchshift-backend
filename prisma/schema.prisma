@@ -4,7 +4,7 @@
 generator client {
   provider     = "prisma-client"
   output       = "../src/generated/prisma"
-  moduleFormat = "cjs" // NestJS memakai CommonJS
+  moduleFormat = "esm" // NestJS 12 memakai ESM
 }
 
 datasource db {

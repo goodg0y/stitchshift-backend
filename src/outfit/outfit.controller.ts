@@ -10,10 +10,10 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { AuthGuard } from '../auth/auth.guard';
-import { OutfitService } from './outfit.service';
-import { CreateOutfitDto } from './dto/create-outfit.dto';
-import { UpdateOutfitDto } from './dto/update-outfit.dto';
+import { AuthGuard } from '../auth/auth.guard.js';
+import { OutfitService } from './outfit.service.js';
+import { CreateOutfitDto } from './dto/create-outfit.dto.js';
+import { UpdateOutfitDto } from './dto/update-outfit.dto.js';
 
 // Semua endpoint outfit bersifat privat: wajib membawa token JWT
 @UseGuards(AuthGuard)

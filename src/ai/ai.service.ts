@@ -6,8 +6,8 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { CUTTING, KATEGORI, TIER, VIBE } from '../outfit/outfit.constants';
-import { HasilNormalisasi, normalisasiDraf, PLATFORM } from './ai.normalize';
+import { CUTTING, KATEGORI, TIER, VIBE } from '../outfit/outfit.constants.js';
+import { HasilNormalisasi, normalisasiDraf, PLATFORM } from './ai.normalize.js';
 
 const URL_GROQ = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL_BAWAAN = 'llama-3.3-70b-versatile'; // ganti lewat GROQ_MODEL bila model sudah dihentikan

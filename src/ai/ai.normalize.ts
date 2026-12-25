@@ -1,4 +1,4 @@
-import { CUTTING, KATEGORI, TIER, VIBE } from '../outfit/outfit.constants';
+import { CUTTING, KATEGORI, TIER, VIBE } from '../outfit/outfit.constants.js';
 
 export const PLATFORM = ['Tokopedia', 'Shopee', 'TikTokShop', 'Zara', 'Uniqlo', "Levi's"];
 

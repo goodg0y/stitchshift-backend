@@ -1,6 +1,7 @@
+import { jest } from '@jest/globals';
 import { Test, TestingModule } from '@nestjs/testing';
-import { OutfitService } from './outfit.service';
-import { PrismaService } from '../prisma/prisma.service';
+import { OutfitService } from './outfit.service.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 describe('OutfitService', () => {
   let service: OutfitService;
