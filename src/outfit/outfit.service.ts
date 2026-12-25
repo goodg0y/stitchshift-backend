@@ -12,7 +12,11 @@ import { OUTFIT_AWAL } from './outfit.seed';
 
 // Selalu sertakan item, diurutkan sesuai urutan input
 const SERTAKAN_ITEM = {
-  items: { orderBy: { urutan: 'asc' } },
+  items: {
+    orderBy: { urutan: 'asc' },
+    // Hanya kolom yang dibutuhkan klien; kolom internal (urutan, outfitId) tidak dikirim keluar
+    select: { id: true, nama: true, platform: true, dimiliki: true, url: true },
+  },
 } satisfies Prisma.OutfitInclude;
 
 @Injectable()
@@ -153,6 +157,7 @@ export class OutfitService implements OnModuleInit {
       nama: item.nama.trim(),
       platform: item.platform,
       dimiliki: item.dimiliki ?? false,
+      ...(item.url && { url: item.url }),
       urutan,
     }));
   }

@@ -20,7 +20,9 @@ async function bootstrap() {
   );
 
   // Izinkan frontend React (Vite) memanggil backend ini dari browser
-  app.enableCors({ origin: 'http://localhost:5173' });
+  app.enableCors({
+    origin: ['http://localhost:5173', 'http://localhost:4173'], // dev dan preview build
+  });
 
   await app.listen(process.env.PORT ?? 3000);
 }

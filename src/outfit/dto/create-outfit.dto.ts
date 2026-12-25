@@ -8,6 +8,7 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  IsUrl,
   MaxLength,
   MinLength,
   ValidateNested,
@@ -30,6 +31,14 @@ export class ItemOutfitDto {
   @IsOptional()
   @IsBoolean()
   dimiliki?: boolean;
+
+  // Tautan halaman produk asli. Hanya http/https agar tidak bisa diisi "javascript:..."
+  @IsOptional()
+  @IsUrl(
+    { protocols: ['http', 'https'], require_protocol: true },
+    { message: 'Tautan produk harus berupa alamat http/https yang valid' },
+  )
+  url?: string;
 }
 
 export class CreateOutfitDto {

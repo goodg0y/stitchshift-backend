@@ -31,6 +31,7 @@ model ItemOutfit {
   nama     String
   platform String
   dimiliki Boolean @default(false)
+  url      String? // tautan halaman produk asli (opsional)
   urutan   Int     @default(0)
   outfitId Int
   outfit   Outfit  @relation(fields: [outfitId], references: [id], onDelete: Cascade)
