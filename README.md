@@ -35,5 +35,12 @@ Pengujian: buka `api.http` dengan ekstensi REST Client.
 - `helmet` memasang security header, `@nestjs/throttler` membatasi request (login maksimal 5 per menit, dijawab **429**)
 - Variabel `.env` yang dibutuhkan: `DATABASE_URL` dan `JWT_SECRET`
 
+## Deployment (Tugas 14)
+- Backend: Render Web Service. Database: Neon (PostgreSQL terkelola).
+- Build command: `npm install --include=dev && npx prisma generate && npm run build && npx prisma migrate deploy`
+- Start command: `npm run start:prod`
+- Environment variable: `DATABASE_URL`, `JWT_SECRET`, `GROQ_API_KEY`, `GROQ_MODEL`, `FRONTEND_URL`, `NODE_VERSION`
+- Di production migrasi memakai `prisma migrate deploy` (bukan `migrate dev`).
+
 ## Screenshot
 Lihat folder `docs/screenshots/`.

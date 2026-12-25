@@ -1,13 +1,18 @@
-import 'dotenv/config'; // muat DATABASE_URL dari file .env (harus paling atas)
+import 'dotenv/config'; // muat .env saat lokal (di production variabel dari dashboard hosting)
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { ValidationPipe } from '@nestjs/common';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // Helmet: memasang security header (X-Content-Type-Options, CSP, dll.)
+  // Di hosting (Render) aplikasi berada di belakang reverse proxy. Tanpa ini, rate limiting
+  // melihat semua pengunjung sebagai satu IP (alamat proxy) dan membatasi mereka bersama-sama.
+  app.set('trust proxy', 1);
+
+  // Helmet: memasang security header
   app.use(helmet());
 
   // ValidationPipe global: semua DTO otomatis divalidasi oleh class-validator
@@ -19,11 +24,18 @@ async function bootstrap() {
     }),
   );
 
-  // Izinkan frontend React (Vite) memanggil backend ini dari browser
-  app.enableCors({
-    origin: ['http://localhost:5173', 'http://localhost:4173'], // dev dan preview build
-  });
+  // CORS: asal frontend yang diizinkan dibaca dari environment variable FRONTEND_URL
+  // (boleh lebih dari satu, dipisah koma, TANPA garis miring di akhir).
+  const asalDiizinkan = (
+    process.env.FRONTEND_URL ?? 'http://localhost:5173,http://localhost:4173'
+  )
+    .split(',')
+    .map((asal) => asal.trim())
+    .filter(Boolean);
+  app.enableCors({ origin: asalDiizinkan });
 
-  await app.listen(process.env.PORT ?? 3000);
+  // PORT diberikan oleh platform hosting; 0.0.0.0 agar bisa dijangkau dari luar container
+  const port = Number(process.env.PORT ?? 3000);
+  await app.listen(port, '0.0.0.0');
 }
 bootstrap();
